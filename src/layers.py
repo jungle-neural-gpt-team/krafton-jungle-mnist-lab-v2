@@ -22,7 +22,7 @@ class Affine:
     MNIST에서는 784개 픽셀을 은닉층 차원으로, 은닉층을 10개 클래스로 선형 변환합니다.
 
     중요: W와 b는 TwoLayerNet의 params dict와 **같은 배열 객체**를 공유합니다.
-    optimizer가 params를 제자리(in-place)에서 갱신하면 이 레이어의 W도 함께 바뀝니다.
+    나중에 optimizer가 params를 제자리(in-place)에서 갱신하면 이 레이어의 W도 함께 바뀝니다.
     """
 
     def __init__(self, W, b):
@@ -49,8 +49,9 @@ class Affine:
             x (4, 784) @ W (784, 128) -> (4, 128), 여기에 b (128,)가 각 행에 더해집니다.
         """
         # TODO 1: backward에서 다시 써야 하므로 입력 x를 self.x에 저장하세요.
+        self.x = x
         # TODO 2: x @ W + b 를 계산해 반환하세요. b는 broadcasting으로 모든 행에 더해집니다.
-        raise NotImplementedError("Affine.forward를 구현하세요.")
+        return self.x @ self.W + self.b
 
     def backward(self, dout):
         """
@@ -68,10 +69,11 @@ class Affine:
             dW.shape == W.shape, db.shape == b.shape, dx.shape == x.shape
         """
         # TODO 1: self.dW를 계산하세요. forward에서 저장한 x와 dout을 사용합니다.
+        
         # TODO 2: self.db를 계산하세요. bias는 batch의 모든 샘플에 더해졌으므로
         #         gradient는 batch 방향으로 합쳐야 합니다.
+        
         # TODO 3: dx를 계산해 반환하세요.
-        raise NotImplementedError("Affine.backward를 구현하세요.")
 
 
 class BatchNorm:
