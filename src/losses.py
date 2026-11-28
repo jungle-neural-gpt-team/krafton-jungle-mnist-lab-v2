@@ -62,8 +62,10 @@ class SoftmaxWithLoss:
         self.y_true = y_true
         #5 정답 클래스 확률을 구한다.  
         correct_prob = np.clip(y_prob[np.arange(batch_size), y_true], 1e-7, 1.0)
-        #6 log를 취하고, 부호를 바꾸고, batch평균을 낸다. 손실을 구하기 위함. 
-        return -np.mean(np.log(correct_prob))
+        #6 log를 취하고, 부호를 바꾸고, batch평균을 낸다. 손실을 구하기 위함이다. 
+        # 변수 정의를 추가했다. 
+        loss = -np.mean(np.log(correct_prob))
+        return loss
 
     def backward(self):
         """
