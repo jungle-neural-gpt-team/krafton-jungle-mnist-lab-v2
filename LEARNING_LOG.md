@@ -198,7 +198,6 @@
   - 학습 과정에서 Loss 함수의 형태를 다르게 설계하는 방법
   - 초기에는 Loss가 빠르게 감소하고 이후에는 천천히 감소하도록 학습률을 조절하는 방법
  
-
 # 학습 로그
 
 ## Day 2 - 2026-11-28
@@ -234,7 +233,7 @@
   순전파에서는 입력 신호와 가중치를 행렬곱하고 편향을 더해 가중합을 계산한다.
 
   \[
-  Y=XW+b
+  Y = XW + b
   \]
 
   가중합에 활성화 함수를 적용하면 활성값이 만들어진다.
@@ -264,11 +263,11 @@
   덧셈:
 
   \[
-  y=x_1+x_2
+  y = x_1 + x_2
   \]
 
   \[
-  dx_1=dout,\quad dx_2=dout
+  dx_1 = dout,\quad dx_2 = dout
   \]
 
   각 입력값에 대한 편미분 결과가 1이므로 상류 그래디언트를 그대로 전달한다.
@@ -276,15 +275,15 @@
   곱셈:
 
   \[
-  y=x_1 \cdot x_2
+  y = x_1 \cdot x_2
   \]
 
   \[
-  dx_1=dout \cdot x_2
+  dx_1 = dout \cdot x_2
   \]
 
   \[
-  dx_2=dout \cdot x_1
+  dx_2 = dout \cdot x_1
   \]
 
   각 입력값에 대해 편미분하면 반대쪽 입력값이 나오므로, 상류 그래디언트에 반대쪽 입력값을 곱한다.
@@ -294,21 +293,21 @@
   순전파:
 
   \[
-  Y=XW+b
+  Y = XW + b
   \]
 
   역전파:
 
   \[
-  dW=X^T @ dout
+  dW = X^T \cdot dout
   \]
 
   \[
-  dX=dout @ W^T
+  dX = dout \cdot W^T
   \]
 
   \[
-  db=\sum_{axis=0} dout
+  db = \sum_{i=1}^{N} dout_i
   \]
 
   - `dW`: 입력값을 전치한 행렬과 출력 쪽 그래디언트를 곱한다.
@@ -318,7 +317,7 @@
   **5. ReLU 역전파**
 
   \[
-  ReLU(x)=\max(0,x)
+  \operatorname{ReLU}(x) = \max(0,x)
   \]
 
   ReLU의 입력값이 0보다 크면 미분값은 1이고, 0 이하이면 미분값은 0이다.
@@ -328,7 +327,7 @@
   **6. SoftmaxWithLoss 역전파**
 
   \[
-  dout=\frac{y\_prob-y\_true}{N}
+  dout = \frac{y_{\text{prob}} - y_{\text{true}}}{N}
   \]
 
   Softmax와 Cross Entropy를 결합하면 Logits에 대한 그래디언트는 예측 확률에서 정답값을 뺀 뒤 배치 크기로 나눈 값이 된다.
@@ -421,13 +420,13 @@
   가중치 그래디언트는 입력값을 전치한 행렬과 출력 쪽 그래디언트를 곱해서 계산한다.
 
   \[
-  dW=X^T @ dout
+  dW = X^T \cdot dout
   \]
 
   입력값 그래디언트는 출력 쪽 그래디언트와 가중치를 전치한 행렬을 곱해서 계산한다.
 
   \[
-  dX=dout @ W^T
+  dX = dout \cdot W^T
   \]
 
   전치는 단순히 행렬곱의 shape만 맞추는 작업이 아니라, 각 원소에 대한 편미분을 계산할 수 있도록 행렬의 축을 배치하는 과정이다.
@@ -449,9 +448,9 @@
   Softmax와 Cross Entropy를 결합하면 Logits에 대한 그래디언트가 다음과 같이 간단하게 계산된다.
 
   \[
-  \frac{\partial L}{\partial logits}
+  \frac{\partial L}{\partial \text{logits}}
   =
-  \frac{y\_prob-y\_true}{N}
+  \frac{y_{\text{prob}} - y_{\text{true}}}{N}
   \]
 
   예측 확률에서 정답값을 빼고 배치 크기로 나눈 결과가 Logits에 대한 그래디언트가 된다.
@@ -462,4 +461,3 @@
   - Affine 역전파에서 `dW`, `dX`, `db`를 실제 숫자로 계산하는 과정
   - Gradient Check에서 수치 미분을 계산하는 구체적인 방법
   - 계산 그래프의 각 노드에서 그래디언트가 전달되는 전체 과정
-
