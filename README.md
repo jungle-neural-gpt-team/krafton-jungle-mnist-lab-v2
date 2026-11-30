@@ -109,3 +109,55 @@ flowchart LR
     class B b
     class U u
 ```
+
+# 4. 코드 받아서 실행하기
+
+모든 명령은 프로젝트 루트(`README.md`가 있는 폴더)에서 실행합니다.
+
+### 1) 코드 받기
+
+```bash
+git clone https://github.com/jungle-neural-gpt-team/krafton-jungle-mnist-lab-v2.git
+cd krafton-jungle-mnist-lab-v2
+```
+
+### 2) 환경 만들기 (Python 3.12, Conda)
+
+1. [Miniconda](https://docs.conda.io/en/latest/miniconda.html)를 설치합니다. Mac은 Apple Silicon이면 `arm64`, Intel이면 `x86_64` 설치 파일을 고릅니다.
+2. 터미널을 엽니다. Windows는 시작 메뉴에서 **Anaconda Prompt (miniconda3)** 를 엽니다.
+3. 가상환경을 만들고 패키지를 설치합니다.
+
+```bash
+conda create -n mnist-nn python=3.12 -y
+conda activate mnist-nn
+pip install -r requirements.txt
+```
+
+Windows PowerShell에서 `conda activate`가 동작하지 않으면 `conda init powershell`을 실행한 뒤 터미널을 다시 엽니다.
+
+### 3) 데이터 받기
+
+```bash
+python download_mnist.py
+```
+
+MNIST가 `data/mnist.npz`에 저장됩니다. 노트북이나 `load_mnist()`를 처음 실행할 때도 파일이 없으면 자동으로 내려받습니다. `data/mnist.npz`는 `.gitignore`에 있어 커밋되지 않습니다.
+
+### 4) 테스트 실행
+
+```bash
+pytest tests/ -v
+python tools/selfcheck.py --all
+```
+
+전체 36개 테스트가 통과하고, selfcheck에서 gradient check까지 통과하면 정상입니다.
+
+### 5) MNIST 학습 실행
+
+1. VS Code 또는 Jupyter에서 `mnist_lab.ipynb`를 엽니다.
+2. 커널을 `mnist-nn` 가상환경으로 고릅니다.
+3. 셀을 맨 위부터 차례로 실행합니다.
+
+baseline 설정(SGD, 학습률 0.1, 배치 128, 10 epoch)으로 학습하면 loss가 줄어드는 출력과 테스트 정확도를 볼 수 있습니다. 저희 실행에서는 테스트 정확도 97.05%였습니다.
+
+Colab에서는 `mnist_lab.ipynb`를 열고 맨 위 환경설정 셀을 실행하면 저장소 URL을 묻습니다. `https://github.com/jungle-neural-gpt-team/krafton-jungle-mnist-lab-v2`를 입력하고, token 입력란은 공개 저장소라면 Enter로 넘어갑니다.
